@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Қазақстан картасы (Image Map)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      margin: 0;
+      padding: 20px;
+      color: #222;
+    }
+
+    .container {
+      width: 1320px;
+      max-width: 100%;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      overflow-x: auto; /* если экран маленький */
+    }
+
+    h1 { color: #0d6efd; margin-top: 0; }
+    h2 { color: #198754; margin-top: 24px; }
+
+    .map-wrap {
+      overflow-x: auto;
+    }
+
+    /* ВАЖНО: НЕ масштабируем картинку */
+    .map-image {
+      display: block;
+      width: 1300px;
+      height: 803px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+
+    .tip {
+      margin-top: 10px;
+      padding: 10px;
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    th, td {
+      border: 1px solid #999;
+      padding: 10px;
+      text-align: left;
+    }
+
+    th { background: #e9f2ff; }
+
+    .logo-block img {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 8px;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Қазақстан қалалары</h1>
+    <p>Картадағы белгіленген қалаларды басу арқылы Wikipedia беттері ашылады.</p>
+
+    <h2>Интерактивті кескін картасы</h2>
+
+    <div class="map-wrap">
+      <!-- usemap пен map name міндетті түрде бірдей болуы керек -->
+      <img
+        src="kazakhstan_map.jpg"
+        alt="Қазақстан картасы"
+        usemap="#kazmap"
+        class="map-image"
+        width="1300"
+        height="803"
+      />
+
+      <map name="kazmap" id="kazmap">
+  <!-- Астана -->
+  <area shape="circle" coords="777,266,34"
+        href="https://kk.wikipedia.org/wiki/Астана"
+        target="_blank" alt="Астана" title="Астана">
+
+  <!-- Алматы -->
+  <area shape="circle" coords="965,592,30"
+        href="https://kk.wikipedia.org/wiki/Алматы"
+        target="_blank" alt="Алматы" title="Алматы">
+
+  <!-- Шымкент -->
+  <area shape="circle" coords="735,651,30"
+        href="https://kk.wikipedia.org/wiki/Шымкент"
+        target="_blank" alt="Шымкент" title="Шымкент">
+
+  <!-- Түркістан -->
+  <area shape="circle" coords="690,608,24"
+        href="https://kk.wikipedia.org/wiki/Түркістан"
+        target="_blank" alt="Түркістан" title="Түркістан">
+
+  <!-- Тараз -->
+  <area shape="circle" coords="819,624,24"
+        href="https://kk.wikipedia.org/wiki/Тараз"
+        target="_blank" alt="Тараз" title="Тараз">
+
+  <!-- Қарағанды -->
+  <area shape="circle" coords="824,321,28"
+        href="https://kk.wikipedia.org/wiki/Қарағанды"
+        target="_blank" alt="Қарағанды" title="Қарағанды">
+
+  <!-- Жезқазған -->
+  <area shape="circle" coords="674,415,24"
+        href="https://kk.wikipedia.org/wiki/Жезқазған"
+        target="_blank" alt="Жезқазған" title="Жезқазған">
+
+  <!-- Ақтөбе -->
+  <area shape="circle" coords="377,290,28"
+        href="https://kk.wikipedia.org/wiki/Ақтөбе"
+        target="_blank" alt="Ақтөбе" title="Ақтөбе">
+
+  <!-- Талдықорған -->
+  <area shape="circle" coords="999,512,24"
+        href="https://kk.wikipedia.org/wiki/Талдықорған"
+        target="_blank" alt="Талдықорған" title="Талдықорған">
+
+  <!-- Петропавыл -->
+  <area shape="circle" coords="706,75,24"
+        href="https://kk.wikipedia.org/wiki/петропавловск"
+        target="_blank" alt="Петропавыл" title="Петропавыл">
+
+  <!-- Семей -->
+  <area shape="circle" coords="1019,271,24"
+        href="https://kk.wikipedia.org/wiki/Семей"
+        target="_blank" alt="Семей" title="Семей">
+
+  <!-- Өскемен -->
+  <area shape="circle" coords="1088,278,24"
+        href="https://kk.wikipedia.org/wiki/Өскемен"
+        target="_blank" alt="Өскемен" title="Өскемен">
+
+  <!-- ТЕСТ АЙМАҚ -->
+  <area shape="rect" coords="10,10,180,70"
+        href="https://www.google.com"
+        target="_blank" alt="Тест аймақ" title="Тест аймақ">
+</map>
+      </map>
+    </div>
+
+    <div class="tip">
+      Егер қалаға басу қиын болса, радиусты үлкейт: мысалы <code>30</code> → <code>40</code>.
+      Ең бастысы — картаны масштабтамау.
+    </div>
+
+    <h2>HTML тегтері туралы кесте</h2>
+    <table>
+      <tr>
+        <th>Тег</th>
+        <th>Сипаттама</th>
+      </tr>
+      <tr>
+        <td>&lt;img&gt;</td>
+        <td>Суретті шығарады</td>
+      </tr>
+      <tr>
+        <td>&lt;map&gt;</td>
+        <td>Кескін картасын анықтайды</td>
+      </tr>
+      <tr>
+        <td>&lt;area&gt;</td>
+        <td>Картадағы басылатын аймақ</td>
+      </tr>
+      <tr>
+        <td>&lt;a&gt;</td>
+        <td>Гиперсілтеме</td>
+      </tr>
+    </table>
+
+    <h2>HTML логотипі</h2>
+    <div class="logo-block">
+      <img src="html_logo.png" alt="HTML логотипі" width="150">
+    </div>
+  </div>
+</body>
+</html>
